@@ -87,6 +87,9 @@ void EnhancedInputActionTrigger::RegisterAction()
         {
             const Noesis::Uri& ActionUri = GetAction();
             FString ActionPath = NsProviderUriToAssetPath(ActionUri);
+            // Jimmy: FindObject needs the object name
+            ActionPath += TEXT(".") + FPackageName::GetShortName(ActionPath);
+            // End Jimmy
             UInputAction* Action = FindObject<UInputAction>(nullptr, *ActionPath);
             ETriggerEvent TriggerEvent = (ETriggerEvent)GetTriggerEvent();
             if (Action == nullptr)
@@ -118,6 +121,13 @@ void EnhancedInputActionTrigger::UnregisterAction()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void EnhancedInputActionTrigger::OnInputAction()
 {
+    // Jimmy: Ignore input when actions are disabled
+    if (mInstance != nullptr && !mInstance->EnableActions)
+    {
+        return;
+    }
+    // End Jimmy
+
     InvokeActions(nullptr);
 }
 
