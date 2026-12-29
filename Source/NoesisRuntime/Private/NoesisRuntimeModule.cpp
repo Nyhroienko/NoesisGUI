@@ -28,6 +28,9 @@
 
 // Engine includes
 #include "ActiveSound.h"
+// Jimmy: Load any sound, not only SoundWave
+#include "Sound/SoundBase.h"
+// End Jimmy
 #include "AudioDevice.h"
 #include "Engine/Texture2D.h"
 #include "UnrealClient.h"
@@ -591,7 +594,9 @@ void NoesisPlaySoundCallback(void* UserData, const Noesis::Uri& Uri, float Volum
 #endif
 
 	FString SoundPath = NsProviderUriToAssetPath(Uri);
-	USoundWave* Sound = LoadObject<USoundWave>(nullptr, *SoundPath, nullptr, LOAD_NoWarn);
+	// Jimmy: Load any sound, not only SoundWave
+	USoundBase* Sound = LoadObject<USoundBase>(nullptr, *SoundPath, nullptr, LOAD_NoWarn);
+	// End Jimmy
 
 	if (!Sound)
 		return;
@@ -877,7 +882,11 @@ public:
 
 		Noesis::GUI::SetErrorHandler(&NoesisErrorHandler);
 #if UE_BUILD_SHIPPING + UE_BUILD_SHIPPING_WITH_EDITOR == 0
+// Jimmy: No log handler without logging
+#if NO_LOGGING == 0
 		Noesis::GUI::SetLogHandler(&NoesisLogHandler);
+#endif
+// End Jimmy
 #else
 		Noesis::GUI::DisableHotReload();
 		Noesis::GUI::DisableInspector();
