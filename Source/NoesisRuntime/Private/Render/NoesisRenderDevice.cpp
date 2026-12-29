@@ -13,7 +13,6 @@
 // Engine includes
 #include "EngineModule.h"
 #include "LocalVertexFactory.h"
-#include "Engine/RendererSettings.h"
 #include "Engine/Texture2D.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Rendering/Texture2DResource.h"
@@ -60,6 +59,15 @@
 #include "NoesisRuntimeModule.h"
 #include "Render/NoesisShaders.h"
 #include "NoesisSettings.h"
+
+// Jimmy: RendererSettings.h clashes with a private Lumen enum in 5.9, declare what is needed here
+namespace EDefaultBackBufferPixelFormat
+{
+	enum Type : int;
+	ENGINE_API EPixelFormat Convert2PixelFormat(EDefaultBackBufferPixelFormat::Type InDefaultBackBufferPixelFormat);
+	ENGINE_API EDefaultBackBufferPixelFormat::Type FromInt(int32 InDefaultBackBufferPixelFormat);
+}
+// End Jimmy
 
 class FNoesisTexture : public Noesis::Texture
 {

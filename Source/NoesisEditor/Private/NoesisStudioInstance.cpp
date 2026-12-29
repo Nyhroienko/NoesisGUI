@@ -26,6 +26,11 @@
 // AssetRegistry includes
 #include "AssetRegistry/AssetData.h"
 
+// Jimmy: Missing include
+// Noesis includes
+#include <NsGui/Studio.h>
+// End Jimmy
+
 // Slate includes
 #include "Widgets/SWindow.h"
 #include "Framework/Application/SlateApplication.h"
