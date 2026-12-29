@@ -74,6 +74,9 @@
 	#include "Interfaces/IPluginManager.h"
 	#include "AssetRegistry/AssetData.h"
 	#include "NoesisSettings.h"
+	// Jimmy: Missing include
+	#include <NsGui/Studio.h>
+	// End Jimmy
 #endif
 
 DECLARE_CYCLE_STAT(TEXT("NoesisNotifyPropertyChanged"), STAT_NoesisNotifyPropertyChanged, STATGROUP_Noesis);
@@ -3006,7 +3009,9 @@ void NoesisFillTypeClassForUStruct(NoesisTypeClass* TypeClass, UScriptStruct* Cl
 	{
 		FProperty* Property = *PropertyIt;
 		FString PropertyName = Property->GetName();
-		if (!(Class->StructFlags & STRUCT_Native))
+		// Jimmy: Strip name suffixes only from Blueprint structs, AngelScript structs have none
+		if (Class->IsA<UUserDefinedStruct>())
+		// End Jimmy
 		{
 			int32 UnderscorePosition = INDEX_NONE;
 			ensure(PropertyName.FindLastChar(TEXT('_'), UnderscorePosition));
@@ -3291,7 +3296,9 @@ Noesis::TypeClass* NoesisCreateTypeClassForUMaterial(UMaterialInterface* Materia
 
 		for (auto& Param : ParamInfo)
 		{
-			float Value;
+			// Jimmy: Uninitialized variable
+			float Value = 0.0f;
+			// End Jimmy
 			Material->GetScalarParameterDefaultValue(Param, Value);
 			
 			const Noesis::DependencyProperty* DependencyProperty = nullptr;
@@ -3328,7 +3335,9 @@ Noesis::TypeClass* NoesisCreateTypeClassForUMaterial(UMaterialInterface* Materia
 
 		for (auto& Param : ParamInfo)
 		{
-			FLinearColor Value;
+			// Jimmy: Uninitialized variable
+			FLinearColor Value = FLinearColor::Transparent;
+			// End Jimmy
 			Material->GetVectorParameterDefaultValue(Param, Value);
 
 			const Noesis::DependencyProperty* DependencyProperty = nullptr;
@@ -3388,7 +3397,9 @@ Noesis::TypeClass* NoesisCreateTypeClassForUMaterial(UMaterialInterface* Materia
 
 		for (auto& Param : ParamInfo)
 		{
-			UTexture* Value;
+			// Jimmy: Uninitialized variable
+			UTexture* Value = nullptr;
+			// End Jimmy
 			Material->GetTextureParameterDefaultValue(Param, Value);
 
 			const Noesis::DependencyProperty* DependencyProperty = nullptr;
